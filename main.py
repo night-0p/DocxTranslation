@@ -620,13 +620,13 @@ def main():
         target_lang = validate_language_code(args.target)
         if args.path.is_dir():
             process_directory(args.path, target_lang)
-            print(f"\n✅ Completed directory: {args.path}")
+            print(f"\nCompleted directory: {args.path}")
         else:
             if not args.path.exists() or args.path.suffix.lower() != ".docx":
                 print("[ERR] Invalid .docx file")
                 sys.exit(1)
             out = translate_docx(args.path, target_lang)
-            print(f"\n✅ Completed: {out}")
+            print(f"\nCompleted: {out}")
     except Exception as e:
         print(f"[ERR] {str(e)}")
         sys.exit(1)
